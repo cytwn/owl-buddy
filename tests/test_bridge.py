@@ -57,6 +57,11 @@ class FakeVoice:
     def failure_reason(self):
         return ""
 
+    slow = False                    # True＝程序還活著、只是還沒準備好（安裝版冷啟動）
+
+    def starting(self):
+        return self.slow
+
 
 class FakeHost:
     kind = "fake"
@@ -317,6 +322,18 @@ g_on = ctrl._voice_gen
 ctrl.on_quick("mic")                      # 開了馬上又關
 ctrl.check_voice_started(g_on)            # 5 秒後的檢查
 check("開了 5 秒內又關掉 → 不會誤報「語音工具沒開起來」", not any(getattr(e, "kind", "") == "voice_fail" for e in queued))
+_shot = ui.QTimer.singleShot
+retries = []
+ui.QTimer.singleShot = lambda ms, fn: retries.append(ms)
+ctrl.voice.slow = True                    # 程序還在跑、只是慢（安裝版第一次開要 8 秒左右）
+ctrl.check_voice_started(ctrl._voice_gen)
+check("語音工具還在啟動中 → 不誤報、2 秒後再看",
+      not any(getattr(e, "kind", "") == "voice_fail" for e in queued) and retries == [2000])
+ctrl.check_voice_started(ctrl._voice_gen, waited=30)
+check("等滿 30 秒還沒好 → 提醒", any(getattr(e, "kind", "") == "voice_fail" for e in queued))
+queued.clear()
+ui.QTimer.singleShot = _shot
+ctrl.voice.slow = False
 ctrl.check_voice_started(ctrl._voice_gen)
 check("真的沒開成（狀態是關、而且是最近一次）→ 照常提醒", any(getattr(e, "kind", "") == "voice_fail" for e in queued))
 ctrl.enqueue = _enq

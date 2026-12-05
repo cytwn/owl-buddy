@@ -1,4 +1,4 @@
-"""Claude 貓頭鷹桌面版：設定介面（沿用 NightOwl 擴充功能的 popup／options／螢幕保護頁）
+"""貓頭鷹小夥伴桌面版：設定介面（沿用 NightOwl 擴充功能的 popup／options／螢幕保護頁）
 
 架構
 ----

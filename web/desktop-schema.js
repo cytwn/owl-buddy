@@ -1,5 +1,5 @@
 /**
- * Claude 貓頭鷹桌面版：設定欄位補充（在 shared/storage-schema.js 之後載入）
+ * 貓頭鷹小夥伴桌面版：設定欄位補充（在 shared/storage-schema.js 之後載入）
  *
  * 上游的 sanitizeSettings 只認得擴充功能自己的欄位，會把桌面版新增的欄位丟掉；
  * popup／options 每次拿到狀態都會先 sanitize，所以這裡包一層，讓桌面版欄位原樣保留。

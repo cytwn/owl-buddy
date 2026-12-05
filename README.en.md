@@ -1,4 +1,4 @@
-# Claude Owl (NightOwl for the desktop)
+# Owl Buddy (NightOwl for the desktop)
 
 [繁體中文](README.md)
 
@@ -6,6 +6,26 @@ An owl that lives on your Windows desktop and keeps you company while you use th
 Its look, menu and settings pages match the NightOwl Chrome extension exactly, but instead of living inside a browser tab it can fly anywhere on your screen.
 
 > A personal project. Not affiliated with or endorsed by Anthropic.
+
+## Download and install (no Python needed)
+
+1. Download `ClaudeOwl-Setup-1.0.0.exe` (about 81 MB) from the [Releases page](https://github.com/cytwn/claude-owl/releases/latest). If your browser says the file is not commonly downloaded, choose "Keep".
+2. Double-click it. The installer is not code-signed, so Windows may show a blue "Windows protected your PC" (SmartScreen) box: click "**More info**" → "**Run anyway**".
+3. Follow the wizard. No administrator rights are needed; it installs for your account only. You can choose a desktop shortcut, starting with Windows, and launching right after setup.
+4. The "Let the owl read your Claude usage" page shows exactly which line it adds to `~/.claude/settings.json`; the file is backed up first, and the line is removed when you uninstall. You can leave it unticked — the owl still works, it just won't show usage.
+5. Start a new Claude conversation and the owl will begin showing your usage.
+
+Requires Windows 10/11, 64-bit (tested on Windows 11 only). The settings page opens in Microsoft Edge, which comes with Windows.
+
+**Check the download** (optional): open PowerShell in your Downloads folder and run `Get-FileHash .\ClaudeOwl-Setup-1.0.0.exe`. The result must match this (PowerShell prints it in upper case, which is fine; the Release page also has a `.sha256` file):
+
+```
+f897a340712765cd1442472becb4082805ff385dd537062a5d3463a71b744043
+```
+
+**Uninstall**: Windows Settings → Apps → Installed apps → "Owl Buddy" ("貓頭鷹小夥伴" if you installed it in Chinese). It removes the program, shortcuts and the start-with-Windows entry, and takes the added line back out of settings.json. It asks before deleting the owl's personal data (position, history, settings); the default is to keep it.
+
+> The "Requirements" and "Install" sections below are for developers who want to run or change the source code. If you used the installer, you can skip them.
 
 ## Features
 
@@ -65,7 +85,7 @@ Its look, menu and settings pages match the NightOwl Chrome extension exactly, b
    Options: `--no-settings`, `--no-startup`, `--no-launch`.
 4. Optional frameless settings window: `pip install PySide6-Addons==6.11.3`.
 
-Start: double-click "Claude 貓頭鷹" on the Desktop. Quit: owl menu → close, or tray icon right-click → quit.
+Start: double-click "貓頭鷹小夥伴" (Owl Buddy) on the Desktop. Quit: owl menu → close, or tray icon right-click → quit.
 
 ## Using it
 
@@ -121,8 +141,19 @@ python -X utf8 tests/test_settings.py
 python -X utf8 tests/test_web.py
 python -X utf8 tests/test_bridge.py
 python -X utf8 tests/test_voice_targets.py
+python -X utf8 tests/test_frozen.py
 python -X utf8 tests/scene_smoke.py
 ```
+
+## Building the installer (developers)
+
+You need PyInstaller and [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7 or later (install both from their official sources). The output folder must be empty:
+
+```
+python packaging/build_setup.py 1.0.0 <output folder>
+```
+
+This produces `ClaudeOwl-Setup-1.0.0.exe` and a matching `.sha256`. The PySide6-Addons web engine is left out by default (add `--webengine` to bundle it; the installer grows from about 81 MB to about 198 MB); the settings page opens in Edge instead, with the same features.
 
 ## License and credits
 

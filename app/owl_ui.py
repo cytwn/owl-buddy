@@ -186,7 +186,7 @@ class OwlWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setMouseTracking(True)
-        self.setWindowTitle("Claude 貓頭鷹")
+        self.setWindowTitle("貓頭鷹小夥伴")
         self.art = art
         self.S = max(SIZE_MIN, min(SIZE_MAX, int(S)))
         self.view = OwlView()
@@ -620,6 +620,7 @@ class Voice:
     def __init__(self):
         self.script = VOICE_DIR / "voice_autosend.py"
         self.pythonw = Path(sys.executable).with_name("pythonw.exe")
+        self.proc: subprocess.Popen | None = None      # 最近一次 start() 開的程序（判斷「還在啟動中」用）
 
     def state(self) -> str:
         if not self.script.exists():
@@ -632,22 +633,30 @@ class Voice:
 
     ERROR_LOG = core.DATA_DIR / "voice_error.log"
 
-    def _run(self, *args: str, keep_errors: bool = False) -> None:
+    def _run(self, *args: str, keep_errors: bool = False) -> subprocess.Popen:
         flags = 0x00000008 | 0x00000200        # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
         err = subprocess.DEVNULL
         if keep_errors:                         # 開不起來時要知道為什麼（例如沒有麥克風）
             core.DATA_DIR.mkdir(parents=True, exist_ok=True)
             err = open(self.ERROR_LOG, "w", encoding="utf-8")
         env = dict(os.environ, CLAUDE_OWL_DIR=str(core.DATA_DIR))   # 語音工具把狀態寫到貓頭鷹讀的同一個資料夾
+        if getattr(sys, "frozen", False):       # 安裝版：同一個 ClaudeOwl.exe 兼當語音工具（見 owl_frozen.py）
+            cmd = [sys.executable, "--voice", *args]
+        else:
+            cmd = [str(self.pythonw), str(self.script), *args]
         try:
-            subprocess.Popen([str(self.pythonw), str(self.script), *args], cwd=str(VOICE_DIR), creationflags=flags,
-                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, close_fds=True, env=env)
+            return subprocess.Popen(cmd, cwd=str(VOICE_DIR), creationflags=flags,
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, close_fds=True, env=env)
         finally:
             if err is not subprocess.DEVNULL:
                 err.close()
 
     def start(self) -> None:
-        self._run(keep_errors=True)
+        self.proc = self._run(keep_errors=True)
+
+    def starting(self) -> bool:
+        """剛開的語音工具程序還活著、只是還沒準備好（安裝版第一次開、或防毒正在掃描時可能要十幾秒）。"""
+        return self.proc is not None and self.proc.poll() is None
 
     def stop(self) -> None:
         self._run("--stop")
@@ -1222,10 +1231,13 @@ class OwlApp(QObject):
         self.apply_settings({"voiceAutosend": on})
         self.toast(self.T("desktopToastVoiceOn" if on else "desktopToastVoiceOff"))
 
-    def check_voice_started(self, gen: int | None = None):
+    def check_voice_started(self, gen: int | None = None, waited: int = 5):
         if gen is not None and gen != self._voice_gen:
             return                      # 這 5 秒內又被關掉（或重開）了：不是沒開成
         if self.voice.state() == "off":
+            if self.voice.starting() and waited < 30:      # 程序還在、只是慢：再等，不要誤報
+                QTimer.singleShot(2000, lambda: self.check_voice_started(gen, waited + 2))
+                return
             reason = self.voice.failure_reason()
             log.warning("語音工具沒開起來：%s", reason)
             self.enqueue(core.Event("voice_fail", {"reason": reason}))

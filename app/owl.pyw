@@ -30,7 +30,7 @@ def main() -> int:
     QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts)
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
-    app.setApplicationName("Claude 貓頭鷹")
+    app.setApplicationName("貓頭鷹小夥伴")
     from PySide6.QtGui import QIcon
     app.setWindowIcon(QIcon(str(APP / "claude_owl.ico")))
     from owl_ui import OwlApp
@@ -42,4 +42,10 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # 安裝版（Setup.exe 裝的 ClaudeOwl.exe）用同一個程式兼當啟動器、語音工具、安裝步驟：看參數分派（見 owl_frozen.py）
+    if len(sys.argv) > 1:
+        import owl_frozen
+        code = owl_frozen.dispatch(sys.argv[1:])
+        if code is not None:
+            sys.exit(code)
     sys.exit(main())

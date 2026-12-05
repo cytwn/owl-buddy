@@ -109,7 +109,7 @@ p = QPainter(out)
 p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
 p.setFont(ui.qfont(20, True))
 p.setPen(QColor("#1E2A48"))
-p.drawText(QPointF(pad, 36), "Claude 貓頭鷹｜程式實際畫出來的樣子（實際大小）")
+p.drawText(QPointF(pad, 36), "貓頭鷹小夥伴｜程式實際畫出來的樣子（實際大小）")
 p.setFont(ui.qfont(13))
 p.setPen(QColor("#5D6380"))
 for row, bg in enumerate([QColor("#FFFFFF"), QColor("#2A2F3A")]):

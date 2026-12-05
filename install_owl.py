@@ -1,4 +1,4 @@
-"""Claude 貓頭鷹：在另一台電腦安裝（2026-12-03 桌機寫，給筆電用；桌機重裝也可以用）。
+"""貓頭鷹小夥伴：在另一台電腦安裝（2026-12-03 桌機寫，給筆電用；桌機重裝也可以用）。
 
 先把整個 claude-owl 資料夾放到工作資料夾（不要放在 AppData 底下），再在那個資料夾裡執行：
   python install_owl.py            只檢查、列出會做什麼，不改任何東西
@@ -31,8 +31,9 @@ REGISTER = MOD / "hooks" / "register.ts"
 MANIFEST = ROOT / "MANIFEST.sha256"
 RESULT = ROOT / "install_result.json"
 STEP_LNK = ROOT / "_install_step.lnk"
-LNK_NAME = "Claude 貓頭鷹.lnk"
-DESC = "Claude 桌機貓頭鷹：顯示用量、每小時提醒起身"
+LNK_NAME = "貓頭鷹小夥伴.lnk"
+OLD_LNK_NAMES = ["Claude 貓頭鷹.lnk"]      # 2026-12-05 改名前的捷徑：指向同一支程式才換掉，免得桌面出現兩個
+DESC = "貓頭鷹小夥伴：顯示 Claude 用量、每小時提醒起身"
 KEY = "CLAUDE_CODE_PLUGIN_DIRS"
 NO_WINDOW = 0x08000000
 # pip 套件名: (匯入名, 桌機 12-03 用的版本)；沒裝的才裝，已經有的不動
@@ -223,13 +224,31 @@ def outside_step(a) -> None:
         icon = f"{APP / 'claude_owl.ico'},0"
         for label, d in dirs:
             lnk = d / LNK_NAME
-            run_ps(f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut({ps_quote(lnk)});"
-                   f"$s.TargetPath={ps_quote(target)};$s.Arguments={ps_quote(args)};"
-                   f"$s.WorkingDirectory={ps_quote(APP)};$s.IconLocation={ps_quote(icon)};"
-                   f"$s.Description={ps_quote(DESC)};$s.Save()")
+            try:
+                run_ps(f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut({ps_quote(lnk)});"
+                       f"$s.TargetPath={ps_quote(target)};$s.Arguments={ps_quote(args)};"
+                       f"$s.WorkingDirectory={ps_quote(APP)};$s.IconLocation={ps_quote(icon)};"
+                       f"$s.Description={ps_quote(DESC)};$s.Save()")
+            except Exception as e:      # noqa: BLE001
+                if label != "開機啟動":
+                    raise
+                # 12-04 依筆電回報：Dr.Web 等防毒的「開機自動啟動保護」只擋往「啟動」資料夾寫 .lnk，
+                # 不讓它整個停下，改提示使用者手動處理（其餘步驟照做）
+                res["steps"].append(f"⚠ 開機捷徑沒建成（{type(e).__name__}）：可能是防毒擋了建立自動啟動項目。"
+                                    f"其他都裝好了；要開機自動啟動，請自己把桌面捷徑複製到 shell:startup")
+                continue
             back = run_ps(f"$r=(New-Object -ComObject WScript.Shell).CreateShortcut({ps_quote(lnk)});$r.TargetPath")
             note(lnk.exists() and Path(back) == target, f"{label}捷徑：{lnk}")
             res.setdefault("shortcuts", {})[label] = str(lnk)
+            for old_name in OLD_LNK_NAMES:     # 改名前建的舊捷徑：確定指向同一支程式才刪
+                old = d / old_name
+                if not old.exists():
+                    continue
+                o = run_ps(f"$r=(New-Object -ComObject WScript.Shell).CreateShortcut({ps_quote(old)});"
+                           f"$r.TargetPath + '|' + $r.Arguments")
+                if o == f"{target}|{args}":
+                    old.unlink()
+                    res["steps"].append(f"已換掉改名前的舊捷徑：{old}")
         hidden = list(Path(os.environ.get("LOCALAPPDATA", "")).glob(
             "Packages/Claude_*/LocalCache/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/" + LNK_NAME))
         note(not hidden, "開機捷徑沒有被藏進 Claude 的快取" if not hidden else f"開機捷徑被藏進 Claude 快取：{hidden}")
@@ -268,7 +287,7 @@ def run_outside(a, timeout: int) -> dict | None:
 # ---------------------------------------------------------------- 主程式
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="安裝 Claude 貓頭鷹")
+    ap = argparse.ArgumentParser(description="安裝 貓頭鷹小夥伴")
     ap.add_argument("--apply", action="store_true", help="真的安裝（沒加就只檢查）")
     ap.add_argument("--no-settings", action="store_true", help="不改 ~/.claude/settings.json")
     ap.add_argument("--no-startup", action="store_true", help="不建開機捷徑")
@@ -284,7 +303,7 @@ def main() -> int:
         outside_step(a)
         return 0
 
-    print(f"== Claude 貓頭鷹安裝{'（實際安裝）' if a.apply else '（只檢查，不改東西；確認後加 --apply）'}")
+    print(f"== 貓頭鷹小夥伴安裝{'（實際安裝）' if a.apply else '（只檢查，不改東西；確認後加 --apply）'}")
     print(f"程式資料夾：{ROOT}")
     temp = os.environ.get("TEMP")
     if under(ROOT, os.environ.get("APPDATA")) or (under(ROOT, os.environ.get("LOCALAPPDATA")) and not under(ROOT, temp)):
@@ -336,7 +355,8 @@ def main() -> int:
         print("  ✗ " + s)
     if not res["ok"]:
         return 1
-    for name, test in (("大腦自動測試", "test_core.py"), ("飛行引擎自動測試", "test_flight.py")):
+    for name, test in (("大腦自動測試", "test_core.py"), ("飛行引擎自動測試", "test_flight.py"),
+                       ("螢幕縮放位置測試", "test_phys.py")):
         r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / "tests" / test)],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         last = (r.stdout.strip().splitlines() or ["（沒有輸出）"])[-1]

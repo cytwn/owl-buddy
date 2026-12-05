@@ -1,4 +1,4 @@
-# Claude 貓頭鷹（桌面版 NightOwl）
+# 貓頭鷹小夥伴（桌面版 NightOwl）
 
 [English](README.en.md)
 
@@ -6,6 +6,26 @@
 外觀、選單與設定頁和 Chrome 擴充功能「NightOwl 夜梟小夥伴」一模一樣，差別是它不只活在瀏覽器分頁裡，而是整個桌面都能飛。
 
 > 這是個人作品，與 Anthropic 沒有任何關係，也不是 Anthropic 官方產品。
+
+## 下載安裝（一般使用者看這裡，不用裝 Python）
+
+1. 到 [Releases 頁面](https://github.com/cytwn/claude-owl/releases/latest) 下載 `ClaudeOwl-Setup-1.0.0.exe`（約 81 MB）。瀏覽器若提示「這個檔案不常被下載」，選「保留」。
+2. 雙擊執行。安裝程式沒有數位簽章，Windows 可能跳出藍色的「Windows 已保護您的電腦」（SmartScreen）：點「**其他資訊**」→「**仍要執行**」。
+3. 照安裝精靈走：不需要系統管理員權限，只裝在你自己的帳號底下；可以選要不要建立桌面捷徑、登入 Windows 時自動啟動、裝完立刻開啟。
+4. 「讓貓頭鷹讀得到 Claude 的用量」這一頁會寫清楚要在 `~/.claude/settings.json` 加哪一行；改之前會先備份，解除安裝時會拿掉。不勾也能用，只是不顯示用量。
+5. 新開一個 Claude 對話，貓頭鷹就會開始顯示用量。
+
+需要 Windows 10／11 64 位元（目前只在 Windows 11 實測過）；設定頁用 Windows 內建的 Microsoft Edge 開啟。
+
+**核對下載的檔案**（選做）：在下載資料夾開 PowerShell，執行 `Get-FileHash .\ClaudeOwl-Setup-1.0.0.exe`，結果要和下面這串相同（PowerShell 顯示大寫英文字母，大小寫不同沒關係；Release 頁面也附了 `.sha256` 檔）：
+
+```
+f897a340712765cd1442472becb4082805ff385dd537062a5d3463a71b744043
+```
+
+**解除安裝**：Windows「設定 → 應用程式 → 已安裝的應用程式」找「貓頭鷹小夥伴」。會移除程式、捷徑、開機自動啟動，並把 settings.json 裡加的那一行拿掉；貓頭鷹的個人資料（位置、紀錄、設定）會先問你要不要一起刪，預設保留。
+
+> 下面的「系統需求」「安裝」是給想從原始碼執行或修改程式的開發者看的；用安裝程式的話可以跳過。
 
 ## 功能
 
@@ -65,7 +85,7 @@
    可加 `--no-settings`（不改 settings.json）、`--no-startup`（不建開機捷徑）、`--no-launch`（裝完不叫出貓頭鷹）。
 4. 想要無邊框設定視窗的話，另外選裝：`pip install PySide6-Addons==6.11.3`。
 
-開與關：雙擊桌面「Claude 貓頭鷹」；關閉用貓頭鷹選單的「關閉浮動貓頭鷹」或系統匣右鍵「結束貓頭鷹程式」。
+開與關：雙擊桌面「貓頭鷹小夥伴」；關閉用貓頭鷹選單的「關閉浮動貓頭鷹」或系統匣右鍵「結束貓頭鷹程式」。
 
 ## 怎麼用
 
@@ -121,8 +141,19 @@ python -X utf8 tests/test_settings.py
 python -X utf8 tests/test_web.py
 python -X utf8 tests/test_bridge.py
 python -X utf8 tests/test_voice_targets.py
+python -X utf8 tests/test_frozen.py
 python -X utf8 tests/scene_smoke.py
 ```
+
+## 打包成安裝程式（開發者）
+
+需要 PyInstaller 與 [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7 以上（都從官方來源安裝）。輸出資料夾要是空的：
+
+```
+python packaging/build_setup.py 1.0.0 <輸出資料夾>
+```
+
+會產生 `ClaudeOwl-Setup-1.0.0.exe` 與同名的 `.sha256`。預設不包 `PySide6-Addons` 的網頁引擎（加 `--webengine` 才包，安裝檔會從約 81 MB 變成約 198 MB），設定頁改用 Edge 開，功能相同。
 
 ## 授權與致謝
 

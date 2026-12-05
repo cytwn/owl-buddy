@@ -1,5 +1,5 @@
 /**
- * Claude 貓頭鷹桌面版：chrome.* 介面替身（desktop shim）
+ * 貓頭鷹小夥伴桌面版：chrome.* 介面替身（desktop shim）
  *
  * 擴充功能的 popup／options／螢幕保護頁原封不動沿用，這支檔案必須在每一頁「最前面」載入，
  * 把頁面實際用到的 chrome API 改成呼叫貓頭鷹程式內建的本機 HTTP 伺服器（app/owl_web.py）。

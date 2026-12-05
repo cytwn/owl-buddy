@@ -1,5 +1,5 @@
 /**
- * Claude 貓頭鷹桌面版：新增與覆寫的介面文字（在 shared/i18n.js 之後載入）
+ * 貓頭鷹小夥伴桌面版：新增與覆寫的介面文字（在 shared/i18n.js 之後載入）
  *
  * 不改 i18n.js 本體：直接把桌面版字串掛到 NightOwlI18n.TRANSLATIONS 各語言字典上。
  * 1. 新增 key：desktop*（桌面版新開關、「桌面版不適用」說明、開關提示）
