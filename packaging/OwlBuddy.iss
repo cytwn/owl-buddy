@@ -121,8 +121,8 @@ en.UninstallSettingsFailed=Something went wrong while restoring Claude's setting
 
 [Messages]
 ; 歡迎頁與完成頁換成貓頭鷹自己的話（取代制式的「建議關閉其他應用程式」）
-zh_tw.WelcomeLabel2=這隻貓頭鷹會住在你的桌面上，陪你用 Claude：顯示 5 小時／每週用量、每小時提醒起身、晚上提醒睡覺，也能在你說完話後自動送出。%n%n只裝在你自己的帳號裡，不需要系統管理員權限。
-en.WelcomeLabel2=This owl lives on your desktop and keeps you company while you use Claude: it shows your 5-hour and weekly usage, reminds you to stand up every hour and to go to bed at night, and can send your message once you finish speaking.%n%nIt installs for your account only and does not need administrator rights.
+zh_tw.WelcomeLabel2=這隻貓頭鷹會住在你的桌面上，陪你用 Claude、ChatGPT、Gemini 等 AI：每小時提醒起身、晚上提醒睡覺、說完話自動送出，用 Claude 時還會顯示 5 小時／每週用量。%n%n只裝在你自己的帳號裡，不需要系統管理員權限。
+en.WelcomeLabel2=This owl lives on your desktop and keeps you company while you use Claude, ChatGPT, Gemini and other AI apps: it reminds you to stand up every hour and to go to bed at night, sends your message once you finish speaking, and shows your Claude 5-hour and weekly usage.%n%nIt installs for your account only and does not need administrator rights.
 zh_tw.FinishedLabel=貓頭鷹裝好了。之後可以從桌面或開始功能表的「[name]」打開它。%n%n如果剛才選了「讓貓頭鷹讀得到 Claude 的用量」，新開一個 Claude 對話後就會顯示用量。
 en.FinishedLabel=The owl is installed. You can open it any time from "[name]" on the desktop or in the Start menu.%n%nIf you chose to let the owl read your Claude usage, it appears after you start a new Claude conversation.
 

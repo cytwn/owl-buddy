@@ -2,7 +2,7 @@
 
 [繁體中文](README.md)
 
-An owl that lives on your Windows desktop and keeps you company while you use the Claude desktop app. It shows your Claude 5-hour and weekly usage, reminds you to stand up every hour, tells you when it is time for bed, and can send your dictated message for you once you stop talking — in the Claude desktop app and in other AI apps: the ChatGPT desktop app and ChatGPT/Gemini in a browser.
+An owl that lives on your Windows desktop and keeps you company while you work with AI — not just Claude: it also appears when the ChatGPT/Codex desktop app, Antigravity, or an AI site in your browser (Gemini, ChatGPT…) is in front. It reminds you to stand up every hour and to go to bed, has timers and a Pomodoro mode, and can send your dictated message once you stop talking (Claude desktop app, ChatGPT desktop app and AI sites in your browser). The usage meter is Claude-only for now (5-hour and weekly).
 Its look, menu and settings pages match the NightOwl Chrome extension exactly, but instead of living inside a browser tab it can fly anywhere on your screen.
 
 > A personal project. Not affiliated with or endorsed by Anthropic.
@@ -20,7 +20,7 @@ Requires Windows 10/11, 64-bit (tested on Windows 11 only). The settings page op
 **Check the download** (optional): open PowerShell in your Downloads folder and run `Get-FileHash .\OwlBuddy-Setup-1.0.0.exe`. The result must match this (PowerShell prints it in upper case, which is fine; the Release page also has a `.sha256` file):
 
 ```
-28235bbdf5effbc3bf5b1d8dd2649b98ad7ab96b354f4d7af3d059eabe70bb0f
+5d9472e04bf29c56d2109b5d3ec3e885370a77c6afca396710b38cc0a9d7d80b
 ```
 
 **Uninstall**: Windows Settings → Apps → Installed apps → "Owl Buddy" ("貓頭鷹小夥伴" if you installed it in Chinese). It removes the program, shortcuts and the start-with-Windows entry, and takes the added line back out of settings.json. It asks before deleting the owl's personal data (position, history, settings); the default is to keep it.

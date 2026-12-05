@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-一隻住在 Windows 桌面上的貓頭鷹，陪你用 Claude 桌面版：顯示 Claude 的 5 小時／每週用量、每小時提醒你起身、晚上提醒你睡覺，也能幫你「說完話自動送出」——在 Claude 桌面版，以及 ChatGPT 桌面版、瀏覽器裡的 ChatGPT／Gemini 等其他 AI 程式都能用。
+一隻住在 Windows 桌面上的貓頭鷹，陪你用 AI 工作：不只 Claude，ChatGPT／Codex 桌面版、Antigravity，以及瀏覽器裡的 Gemini、ChatGPT 等 AI 網頁在最前面時，它都會出現。每小時提醒起身、晚上提醒睡覺，還有計時器與番茄鐘；按一個鍵開始說話，說完自動送出（Claude 桌面版、ChatGPT 桌面版與瀏覽器裡的 AI 網頁都能用）。用量顯示目前只支援 Claude（5 小時／每週）。
 外觀、選單與設定頁和 Chrome 擴充功能「NightOwl 夜梟小夥伴」一模一樣，差別是它不只活在瀏覽器分頁裡，而是整個桌面都能飛。
 
 > 這是個人作品，與 Anthropic 沒有任何關係，也不是 Anthropic 官方產品。
@@ -20,7 +20,7 @@
 **核對下載的檔案**（選做）：在下載資料夾開 PowerShell，執行 `Get-FileHash .\OwlBuddy-Setup-1.0.0.exe`，結果要和下面這串相同（PowerShell 顯示大寫英文字母，大小寫不同沒關係；Release 頁面也附了 `.sha256` 檔）：
 
 ```
-28235bbdf5effbc3bf5b1d8dd2649b98ad7ab96b354f4d7af3d059eabe70bb0f
+5d9472e04bf29c56d2109b5d3ec3e885370a77c6afca396710b38cc0a9d7d80b
 ```
 
 **解除安裝**：Windows「設定 → 應用程式 → 已安裝的應用程式」找「貓頭鷹小夥伴」。會移除程式、捷徑、開機自動啟動，並把 settings.json 裡加的那一行拿掉；貓頭鷹的個人資料（位置、紀錄、設定）會先問你要不要一起刪，預設保留。
