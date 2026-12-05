@@ -1,0 +1,2 @@
+# 檔案原樣存，不轉換行尾（有 CRLF 也有 LF 的檔，MANIFEST.sha256 要對得上）
+* -text

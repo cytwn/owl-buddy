@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NightOwl — 貓頭鷹星空螢幕保護</title>
+  <link rel="icon" href="../icons/icon-32.png"><!-- [桌面版] 視窗與工作列圖示 -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050914;
+    }
+    #screensaver-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="screensaver-stage"></div>
+  <script src="../desktop-shim.js"></script><!-- [桌面版] chrome.* 替身，必須最先載入 -->
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/constants.js"></script>
+  <script src="../content/owl-screensaver.js"></script>
+  <script src="screensaver.js"></script>
+</body>
+</html>

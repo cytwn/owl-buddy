@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 備份與暫存（改檔前的 .bak-日期 備份不進版控）
+*.bak
+*.bak-*
+*.tmp
+*.orig
+
+# 執行時產生的紀錄與狀態（真正的資料在 %LOCALAPPDATA%\claude-owl，不在這裡）
+*.log
+install_result.json
+_install_step.lnk
+*.lnk
+
+# 宣傳影片的工作檔與成品（很大，且引用本機其他專案的音樂）
+promo/
+/render_promo.py
+
+# 交接給另一台電腦的內部筆記
+交接說明.md
+
+# 編輯器與系統
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

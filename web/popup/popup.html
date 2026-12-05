@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="popupTitle">NightOwl — 夜梟小夥伴</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="icon" href="../icons/icon-32.png"><!-- [桌面版] 視窗與工作列圖示 -->
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="owl-avatar-wrap" id="owl-avatar-wrap">
+          <img
+            id="owl-preview-img"
+            class="owl-avatar"
+            alt="夜梟小夥伴"
+            width="40"
+            height="40"
+          >
+        </div>
+        <div class="header-title-group">
+          <div class="header-title-row">
+            <h1 class="app-title" data-i18n="brandTitle">夜梟小夥伴</h1>
+            <span class="status-badge" id="status-badge" data-state="normal" data-i18n="statusNormal">正常</span>
+          </div>
+          <p class="header-subtitle" id="header-subtitle">…</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-header-screensaver"
+          class="icon-btn"
+          aria-label="一鍵啟動貓頭鷹螢幕保護"
+          title="一鍵啟動貓頭鷹螢幕保護"
+          data-i18n-aria="headerScreensaverTitle"
+          data-i18n-title="headerScreensaverTitle"
+        >
+          <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="btn-header-mute"
+          class="icon-btn"
+          aria-pressed="false"
+          aria-label="一鍵靜音（圖書館／會議室模式）"
+          title="一鍵靜音（圖書館／會議室模式）"
+          data-i18n-aria="headerMuteTitle"
+          data-i18n-title="headerMuteTitle"
+        >
+          <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="btn-dnd"
+          class="icon-pill-btn"
+          aria-pressed="false"
+          title="勿擾"
+          data-i18n-title="dndLabel"
+        >
+          <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="btn-label" id="btn-dnd-label" data-i18n="dndLabel">勿擾</span>
+        </button>
+        <button
+          type="button"
+          id="btn-open-options"
+          class="icon-btn"
+          aria-label="開啟完整設定"
+          title="開啟完整設定"
+          data-i18n-aria="headerOptionsTitle"
+          data-i18n-title="headerOptionsTitle"
+        >
+          <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Language Quick Switcher Bar -->
+    <div class="lang-bar" role="region" aria-label="介面語言" data-i18n-aria="langLabel">
+      <div class="lang-bar-left">
+        <svg class="ui-icon lang-globe-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <div class="lang-seg" role="group" aria-label="介面語言" data-i18n-aria="langLabel">
+          <button type="button" id="btn-lang-zh" class="lang-seg-btn is-active" data-lang="zh-TW" data-i18n="langBtnZh">繁中</button>
+          <button type="button" id="btn-lang-en" class="lang-seg-btn" data-lang="en" data-i18n="langBtnEn">EN</button>
+        </div>
+      </div>
+      <select id="popup-lang-select" class="lang-select" aria-label="語言" data-i18n-aria="langLabel"></select>
+    </div>
+
+    <main class="popup-main">
+      <!-- Sleep Reminder Quick Strip -->
+      <section class="card sleep-strip" id="sleep-strip" aria-label="啟用睡覺提醒" data-i18n-aria="sleepToggleAria">
+        <div class="sleep-strip-top">
+          <div class="sleep-info">
+            <span class="sleep-icon-box" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                <path d="M19 3v4"></path>
+                <path d="M21 5h-4"></path>
+              </svg>
+            </span>
+            <div class="sleep-text-group">
+              <div class="sleep-next-text" id="sleep-next-text">今晚 23:00 睡覺提醒</div>
+              <div class="sleep-meta-text" id="sleep-meta-text">…</div>
+            </div>
+          </div>
+          <div class="sleep-controls">
+            <button type="button" id="btn-edit-sleep" class="link-btn" data-i18n="sleepScheduleBtn">排程</button>
+            <label class="switch" title="啟用睡覺提醒" data-i18n-title="sleepToggleAria">
+              <input type="checkbox" id="toggle-sleep-enabled" role="switch" aria-label="啟用睡覺提醒" data-i18n-aria="sleepToggleAria">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Bedtime Fallback Actions (Critical for chrome:// tabs) -->
+        <div class="active-alert-bar" id="bedtime-active-bar" hidden>
+          <p class="active-alert-msg" id="bedtime-active-msg" data-i18n="bedtimeActiveMsg">夜深了，該準備休息囉！</p>
+          <div class="active-alert-actions">
+            <button type="button" id="btn-bedtime-sleep" class="btn-primary-sm" data-i18n="btnBedtimeSleep">好，準備睡了</button>
+            <button type="button" id="btn-bedtime-snooze" class="btn-secondary-sm">再 15 分鐘</button>
+          </div>
+        </div>
+
+        <!-- Other Active Event Fallback (Break / Timer) -->
+        <div class="active-alert-bar active-alert-bar--info" id="other-event-bar" hidden>
+          <p class="active-alert-msg" id="other-event-msg"></p>
+          <div class="active-alert-actions">
+            <button type="button" id="btn-event-primary" class="btn-primary-sm" data-i18n="btnGotIt">知道了</button>
+            <button type="button" id="btn-event-secondary" class="btn-secondary-sm" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Platform Usage Cards -->
+      <section class="section-block" aria-labelledby="usage-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="usage-heading" data-i18n="aiSectionTitle">AI 平台用量</h2>
+          <div class="section-header-actions">
+            <button type="button" id="btn-reorder-platforms" class="chip-action-btn" aria-pressed="false" title="調整順序" data-i18n-title="btnReorder">
+              <span aria-hidden="true">↕</span>
+              <span id="btn-reorder-label" data-i18n="btnReorder">調整順序</span>
+            </button>
+            <button type="button" id="btn-refresh-usage" class="chip-action-btn">
+              <span aria-hidden="true">↻</span>
+              <span data-i18n="btnRefreshUsage">立即更新用量</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="platform-grid" id="platform-grid">
+          <!-- GPT Codex Card (Default #1) -->
+          <article class="platform-card" data-platform="codex" id="card-codex">
+            <div class="platform-card-head">
+              <div class="platform-id">
+                <span class="platform-badge platform-badge--codex">CX</span>
+                <span class="platform-name">GPT Codex</span>
+              </div>
+              <span class="freshness-badge" data-role="freshness" data-quality="pending" data-i18n="qUnavailable">待同步</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label" data-i18n="card5hLeft">5h 剩餘</span>
+              <div class="battery-mini" data-role="five-bar-wrap" aria-hidden="true">
+                <div class="battery-fill" data-role="five-fill"></div>
+              </div>
+              <span class="metric-val" data-role="five-val">?</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label" data-i18n="card7dUsed">7d 已用</span>
+              <div class="week-bar-mini" aria-hidden="true">
+                <div class="week-fill" data-role="week-fill"></div>
+              </div>
+              <span class="week-val-wrap">
+                <span class="tier-dot" data-role="tier-dot" data-tier="gray"></span>
+                <span class="metric-val" data-role="week-val">?</span>
+              </span>
+            </div>
+            <div class="platform-card-foot">
+              <span class="reset-text" data-role="reset-text" data-i18n="cardOpenToSync">開啟頁面自動同步</span>
+              <button type="button" class="card-link-btn" data-open-url="https://chatgpt.com/codex" data-i18n="cardOpenBtn">開啟 ↗</button>
+            </div>
+            <div class="card-order-bar" data-role="order-bar" hidden>
+              <button type="button" class="order-move-btn" data-move-dir="-1" data-platform-id="codex" data-i18n="btnMovePrev">← 往前</button>
+              <span class="order-rank-tag" data-role="rank-tag">#1</span>
+              <button type="button" class="order-move-btn" data-move-dir="1" data-platform-id="codex" data-i18n="btnMoveNext">往後 →</button>
+            </div>
+          </article>
+
+          <!-- Gemini Card (Default #2) -->
+          <article class="platform-card" data-platform="gemini" id="card-gemini">
+            <div class="platform-card-head">
+              <div class="platform-id">
+                <span class="platform-badge platform-badge--gemini">GM</span>
+                <span class="platform-name">Gemini</span>
+              </div>
+              <span class="freshness-badge" data-role="freshness" data-quality="pending" data-i18n="qUnavailable">待同步</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label" data-i18n="card5hLeft">5h 剩餘</span>
+              <div class="battery-mini" data-role="five-bar-wrap" aria-hidden="true">
+                <div class="battery-fill" data-role="five-fill"></div>
+              </div>
+              <span class="metric-val" data-role="five-val">?</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label" data-i18n="card7dUsed">7d 已用</span>
+              <div class="week-bar-mini" aria-hidden="true">
+                <div class="week-fill" data-role="week-fill"></div>
+              </div>
+              <span class="week-val-wrap">
+                <span class="tier-dot" data-role="tier-dot" data-tier="gray"></span>
+                <span class="metric-val" data-role="week-val">?</span>
+              </span>
+            </div>
+            <div class="platform-card-foot">
+              <span class="reset-text" data-role="reset-text" data-i18n="cardGeminiToSync">開啟用量頁同步</span>
+              <button type="button" class="card-link-btn" data-open-url="https://gemini.google.com/" data-i18n="cardSyncBtn">同步 ↗</button>
+            </div>
+            <div class="card-order-bar" data-role="order-bar" hidden>
+              <button type="button" class="order-move-btn" data-move-dir="-1" data-platform-id="gemini" data-i18n="btnMovePrev">← 往前</button>
+              <span class="order-rank-tag" data-role="rank-tag">#2</span>
+              <button type="button" class="order-move-btn" data-move-dir="1" data-platform-id="gemini" data-i18n="btnMoveNext">往後 →</button>
+            </div>
+          </article>
+
+          <!-- Claude Card (Default #3) -->
+          <article class="platform-card" data-platform="claude" id="card-claude">
+            <div class="platform-card-head">
+              <div class="platform-id">
+                <span class="platform-badge platform-badge--claude">CL</span>
+                <span class="platform-name">Claude</span>
+              </div>
+              <span class="freshness-badge" data-role="freshness" data-quality="pending" data-i18n="qUnavailable">待同步</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label" data-i18n="card5hLeft">5h 剩餘</span>
+              <div class="battery-mini" data-role="five-bar-wrap" aria-hidden="true">
+                <div class="battery-fill" data-role="five-fill"></div>
+              </div>
+              <span class="metric-val" data-role="five-val">?</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label" data-i18n="card7dUsed">7d 已用</span>
+              <div class="week-bar-mini" aria-hidden="true">
+                <div class="week-fill" data-role="week-fill"></div>
+              </div>
+              <span class="week-val-wrap">
+                <span class="tier-dot" data-role="tier-dot" data-tier="gray"></span>
+                <span class="metric-val" data-role="week-val">?</span>
+              </span>
+            </div>
+            <div class="platform-card-foot">
+              <span class="reset-text" data-role="reset-text" data-i18n="cardOpenToSync">開啟頁面自動同步</span>
+              <button type="button" class="card-link-btn" data-open-url="https://claude.ai/" data-i18n="cardOpenBtn">開啟 ↗</button>
+            </div>
+            <div class="card-order-bar" data-role="order-bar" hidden>
+              <button type="button" class="order-move-btn" data-move-dir="-1" data-platform-id="claude" data-i18n="btnMovePrev">← 往前</button>
+              <span class="order-rank-tag" data-role="rank-tag">#3</span>
+              <button type="button" class="order-move-btn" data-move-dir="1" data-platform-id="claude" data-i18n="btnMoveNext">往後 →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Owl Size Quick Control -->
+      <section class="card size-card" aria-labelledby="size-heading">
+        <div class="size-head">
+          <label for="slider-owl-size" class="size-title" id="size-heading" data-i18n="sizeHeading">貓頭鷹大小</label>
+          <div class="size-presets" role="group" aria-label="貓頭鷹大小" data-i18n-aria="sizeHeading">
+            <button type="button" class="pill-btn" data-size-preset="96" data-i18n="sizeShortSmall">小 96</button>
+            <button type="button" class="pill-btn" data-size-preset="130" data-i18n="sizeShortStd">標準 130</button>
+            <button type="button" class="pill-btn" data-size-preset="176" data-i18n="sizeShortLarge">大 176</button>
+          </div>
+          <span class="size-readout" id="owl-size-readout">130px</span>
+        </div>
+        <input
+          type="range"
+          id="slider-owl-size"
+          class="size-slider"
+          min="72"
+          max="260"
+          step="2"
+          value="130"
+          aria-label="貓頭鷹大小"
+          data-i18n-aria="sizeHeading"
+        >
+      </section>
+
+      <!-- Quick Controls & Toggles -->
+      <section class="card controls-card" aria-label="顯示浮動貓頭鷹" data-i18n-aria="toggleShowOwl">
+        <div class="toggle-list">
+          <div class="toggle-row">
+            <div class="toggle-label-group">
+              <span class="toggle-title" data-i18n="toggleShowOwl">顯示浮動貓頭鷹</span>
+              <span class="toggle-desc" data-i18n="toggleShowOwlDesc">在支援的網頁顯示陪伴貓頭鷹</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-owl-enabled" role="switch" aria-label="顯示浮動貓頭鷹" data-i18n-aria="toggleShowOwl">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label-group">
+              <span class="toggle-title" data-i18n="toggleEdgeHide">靠邊自動半透明收合</span>
+              <span class="toggle-desc" data-i18n="toggleEdgeHideDesc">停在螢幕邊緣時自動半透明縮邊，滑鼠移入即展開</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-edge-autohide" role="switch" aria-label="靠邊自動半透明收合" data-i18n-aria="toggleEdgeHide">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <!-- [桌面版] 原「在所有 Chrome 網頁顯示貓頭鷹」改成「其他程式在前面時也顯示」（settings.alwaysShow） -->
+          <div class="toggle-row">
+            <div class="toggle-label-group">
+              <span class="toggle-title" data-i18n="desktopAlwaysShow">其他程式在前面時也顯示</span>
+              <span class="toggle-desc" id="all-sites-desc" data-i18n="desktopAlwaysShowDesc">預設只在 Claude 或 ChatGPT、Gemini 等 AI 程式在前面時出現；開啟後切到其他程式也會顯示</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-always-show" role="switch" aria-label="其他程式在前面時也顯示" data-i18n-aria="desktopAlwaysShow">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <!-- [桌面版] 新增「說完話自動送出」（settings.voiceAutosend） -->
+          <div class="toggle-row">
+            <div class="toggle-label-group">
+              <span class="toggle-title" data-i18n="desktopVoiceAutosend">說完話自動送出</span>
+              <span class="toggle-desc" data-i18n="desktopVoiceAutosendDesc">語音輸入時，說完停頓一下就自動送出</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-voice-autosend" role="switch" aria-label="說完話自動送出" data-i18n-aria="desktopVoiceAutosend">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="quick-btn-grid">
+          <button type="button" id="btn-reset-break" class="action-tile-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+              <line x1="6" y1="2" x2="6" y2="4"></line>
+              <line x1="10" y1="2" x2="10" y2="4"></line>
+              <line x1="14" y1="2" x2="14" y2="4"></line>
+            </svg>
+            <span data-i18n="tileResetBreak">休息重計</span>
+          </button>
+          <button type="button" id="btn-test-flight" class="action-tile-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+              <line x1="16" y1="8" x2="2" y2="22"></line>
+              <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+            <span data-i18n="tileTestFlight">飛一圈測試</span>
+          </button>
+          <button type="button" id="btn-daily-summary" class="action-tile-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span data-i18n="tileSummary">今日總結</span>
+          </button>
+          <button type="button" id="btn-screensaver" class="action-tile-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span data-i18n="tileScreensaver">螢幕保護</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quick Custom Timer -->
+      <section class="card timer-card" aria-labelledby="timer-heading">
+        <div class="timer-head">
+          <h2 class="section-title" id="timer-heading" data-i18n="timerHeading">快速計時器</h2>
+          <span class="timer-hint" data-i18n="timerHint">一鍵倒數或輸入分鐘／時間</span>
+        </div>
+        <div class="timer-presets" role="group" aria-label="快速計時器" data-i18n-aria="timerHeading">
+          <button type="button" class="timer-preset-btn" data-timer-min="5" data-note-key="timerN5" data-timer-note="5 分鐘提醒" data-i18n="timerP5">5 分</button>
+          <button type="button" class="timer-preset-btn" data-timer-min="15" data-note-key="timerN15" data-timer-note="15 分鐘提醒" data-i18n="timerP15">15 分</button>
+          <button type="button" class="timer-preset-btn timer-preset-btn--pomo" data-timer-min="25" data-note-key="timerN25" data-timer-note="番茄鐘專注" data-i18n="timerP25">25 分 🍅</button>
+          <button type="button" class="timer-preset-btn" data-timer-min="45" data-note-key="timerN45" data-timer-note="45 分鐘提醒" data-i18n="timerP45">45 分</button>
+        </div>
+        <form id="timer-form" class="timer-form" novalidate>
+          <input
+            type="text"
+            id="timer-input"
+            class="text-input timer-val-input"
+            placeholder="25 或 17:30"
+            maxlength="8"
+            aria-label="25 或 17:30"
+            data-i18n-placeholder="timerInputPh"
+            data-i18n-aria="timerInputPh"
+          >
+          <input
+            type="text"
+            id="timer-note"
+            class="text-input timer-note-input"
+            placeholder="備註（選填）"
+            maxlength="24"
+            aria-label="備註（選填）"
+            data-i18n-placeholder="timerNotePh"
+            data-i18n-aria="timerNotePh"
+          >
+          <button type="submit" class="btn-primary-sm" id="btn-add-timer" data-i18n="btnAddTimer">新增</button>
+        </form>
+        <ul class="timer-list" id="timer-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <!-- Subtle Status Feedback Toast -->
+    <div class="toast-bar" id="toast-bar" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- [桌面版] desktop-shim 必須最先載入；desktop-i18n／desktop-schema 補桌面版字串與欄位 -->
+  <script src="../desktop-shim.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../desktop-i18n.js"></script>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/schedule-utils.js"></script>
+  <script src="../shared/storage-schema.js"></script>
+  <script src="../desktop-schema.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

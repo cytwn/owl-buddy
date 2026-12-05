@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="optionsPageTitle">NightOwl — 夜梟小夥伴 設定</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="icon" href="../icons/icon-32.png"><!-- [桌面版] 視窗與工作列圖示 -->
+</head>
+<body>
+  <div class="options-layout">
+    <!-- Top / Side Navigation -->
+    <aside class="sidebar" aria-label="設定分類導覽">
+      <div class="brand-card">
+        <img id="brand-owl-img" class="brand-owl" alt="NightOwl 貓頭鷹圖示" width="44" height="44">
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="brandTitle">夜梟小夥伴</h1>
+          <p class="brand-sub" data-i18n="brandSubtitle">NightOwl 完整設定</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#section-sleep" class="nav-link is-active">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            <path d="M19 3v4"></path><path d="M21 5h-4"></path>
+          </svg>
+          <span data-i18n="optNavSleep">自訂睡覺提醒</span>
+        </a>
+        <a href="#section-appearance" class="nav-link">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M9 3v18"></path><path d="M15 9l3 3-3 3"></path>
+          </svg>
+          <span data-i18n="optNavAppearance">大小與外觀</span>
+        </a>
+        <a href="#section-platforms" class="nav-link">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span data-i18n="optNavPlatforms">多平台與網站規則</span>
+        </a>
+        <a href="#section-break-audio" class="nav-link">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span data-i18n="optNavBreakAudio">休息提醒與音效</span>
+        </a>
+        <a href="#section-privacy" class="nav-link">
+          <svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span data-i18n="optNavPrivacy">隱私、資料與授權</span>
+        </a>
+      </nav>
+
+      <div class="save-indicator" id="save-indicator" role="status" aria-live="polite">
+        <span class="save-dot" aria-hidden="true"></span>
+        <span id="save-indicator-text" data-i18n="optSaveDefault">所有變更將自動儲存</span>
+      </div>
+    </aside>
+
+    <!-- Main Settings Content -->
+    <main class="content">
+      <!-- Flagship Nocturnal Hero Banner -->
+      <section class="options-hero" aria-label="夜梟小夥伴總覽">
+        <div class="options-hero-text">
+          <span class="options-hero-eyebrow" data-i18n="optHeroEyebrow">NIGHTOWL · 100% 本機隱私</span>
+          <h2 class="options-hero-title" data-i18n="optHeroTitle">夜梟小夥伴控制台</h2>
+          <p class="options-hero-desc" data-i18n="optHeroDesc">所有調整皆即時同步至每個開啟中的分頁與系統排程，打造最適合您的專注與作息節奏。</p>
+        </div>
+        <div class="options-hero-actions">
+          <div class="hero-lang-controls" role="group" data-i18n-aria="langLabel" aria-label="介面語言">
+            <svg class="hero-lang-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <div class="hero-lang-seg">
+              <button type="button" id="btn-opt-lang-zh" class="hero-lang-btn" data-lang="zh-TW" data-i18n="langBtnZh">繁中</button>
+              <button type="button" id="btn-opt-lang-en" class="hero-lang-btn" data-lang="en" data-i18n="langBtnEn">EN</button>
+            </div>
+            <select id="opt-lang-select" class="hero-lang-select" data-i18n-aria="langLabel" aria-label="語言"></select>
+          </div>
+          <button type="button" id="btn-opt-screensaver" class="btn-hero-glass">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span data-i18n="optHeroScreensaver">啟動貓頭鷹螢幕保護</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 1: Customizable Bedtime Reminder -->
+      <section class="settings-card" id="section-sleep" aria-labelledby="heading-sleep">
+        <div class="card-header">
+          <div class="card-header-lead">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                <path d="M19 3v4"></path><path d="M21 5h-4"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="heading-sleep" data-i18n="optSleepTitle">自訂睡覺提醒</h2>
+              <p class="card-desc" data-i18n="optSleepDesc">依您的作息自訂每晚就寢時間、平日／假日排程與延後規則，時間一律以本機時區（如台灣時間 UTC+8）計算。</p>
+            </div>
+          </div>
+          <label class="switch" data-i18n-title="sleepToggleAria" title="啟用或停用睡覺提醒">
+            <input type="checkbox" id="opt-sleep-enabled" role="switch" data-i18n-aria="sleepToggleAria" aria-label="啟用睡覺提醒">
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="sleep-summary-banner" id="sleep-summary-banner" aria-live="polite">
+          <div class="sleep-summary-text" id="sleep-summary-text">載入排程摘要中…</div>
+          <button type="button" id="btn-preview-bedtime" class="btn-secondary" data-i18n="optPreviewBedtime">
+            立即預覽睡覺提醒
+          </button>
+        </div>
+
+        <div class="form-grid" id="sleep-fields-wrap">
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-bedtime" class="field-label" data-i18n="optBedtimeLabel">主要就寢時間（平日）</label>
+              <p class="field-help" data-i18n="optBedtimeHelp">到達此時間後，貓頭鷹會提醒您準備休息。</p>
+            </div>
+            <input type="time" id="opt-sleep-bedtime" class="time-input" value="23:00">
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-weekend-toggle" class="field-label" data-i18n="optWeekendToggleLabel">平日／假日分開設定</label>
+              <p class="field-help" data-i18n="optWeekendToggleHelp">開啟後，週五晚間與週六晚間將套用獨立的假日就寢時間。</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-sleep-weekend-toggle" role="switch">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="field-row field-row--indent" id="weekend-bedtime-row" hidden>
+            <div class="field-info">
+              <label for="opt-sleep-weekend-bedtime" class="field-label" data-i18n="optWeekendBedtimeLabel">假日就寢時間（週五、週六夜）</label>
+              <p class="field-help" data-i18n="optWeekendBedtimeHelp">支援跨午夜設定（例如 00:00 或 01:00）。</p>
+            </div>
+            <input type="time" id="opt-sleep-weekend-bedtime" class="time-input" value="00:00">
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-waketime" class="field-label" data-i18n="optWakeTimeLabel">換日／起床時間</label>
+              <p class="field-help" data-i18n="optWakeTimeHelp">以本機時區（如台灣時間）計算。例如設為 05:00，代表凌晨 00:00～04:59 仍視為「前一晚」的作息延續，跨過 05:00 才重新起算新的一天並解除前晚睡覺提醒。</p>
+            </div>
+            <input type="time" id="opt-sleep-waketime" class="time-input" value="05:00">
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-preremind" class="field-label" data-i18n="optPreRemindLabel">睡前提前預告</label>
+              <p class="field-help" data-i18n="optPreRemindHelp">在正式就寢時間前先輕輕提醒您收尾工作。</p>
+            </div>
+            <select id="opt-sleep-preremind" class="select-input">
+              <option value="0" data-i18n="optPreRemindOff">關閉</option>
+              <option value="15" data-i18n="optPreRemind15">提早 15 分鐘</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-repeat" class="field-label" data-i18n="optRepeatLabel">重複提醒間隔</label>
+              <p class="field-help" data-i18n="optRepeatHelp">若未點擊「好，準備睡了」，每隔多久再次提醒。</p>
+            </div>
+            <select id="opt-sleep-repeat" class="select-input">
+              <option value="15">每 15 分鐘</option>
+              <option value="30">每 30 分鐘</option>
+              <option value="45">每 45 分鐘</option>
+              <option value="60">每 60 分鐘</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-snooze" class="field-label" data-i18n="optSnoozeLabel">每次延後提醒時長</label>
+              <p class="field-help" data-i18n="optSnoozeHelp">點擊「再 N 分鐘」後暫時不提醒的時間。</p>
+            </div>
+            <select id="opt-sleep-snooze" class="select-input">
+              <option value="10">10 分鐘</option>
+              <option value="15">15 分鐘</option>
+              <option value="20">20 分鐘</option>
+              <option value="30">30 分鐘</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sleep-max-snoozes" class="field-label" data-i18n="optMaxSnoozeLabel">每晚最多可延後次數</label>
+              <p class="field-help" data-i18n="optMaxSnoozeHelp">超過上限後僅顯示「好，準備睡了」，溫柔守護您的睡眠。</p>
+            </div>
+            <select id="opt-sleep-max-snoozes" class="select-input">
+              <option value="1">1 次</option>
+              <option value="2">2 次</option>
+              <option value="3">3 次</option>
+              <option value="5">5 次</option>
+              <option value="-1" data-i18n="optSnoozeUnlimited">不限次數</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Owl Size & Appearance -->
+      <section class="settings-card" id="section-appearance" aria-labelledby="heading-appearance">
+        <div class="card-header">
+          <div class="card-header-lead">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <path d="M9 3v18"></path><path d="M15 9l3 3-3 3"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="heading-appearance" data-i18n="optAppTitle">貓頭鷹大小與外觀</h2>
+              <p class="card-desc" data-i18n="optAppDesc">即時預覽網頁上的實際顯示比例，調整後將同步套用至所有開啟中的分頁。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="appearance-grid">
+          <div class="owl-preview-stage" id="owl-preview-stage" aria-label="貓頭鷹實際大小預覽區">
+            <div class="preview-dimension-tag" id="preview-dimension-tag">130 × 130 px</div>
+            <div class="preview-owl-figure" id="preview-owl-figure">
+              <img id="preview-owl-img" class="preview-owl-img" alt="貓頭鷹即時大小預覽">
+              <span class="preview-plat-badge" id="preview-plat-badge" aria-hidden="true">CX</span>
+              <span class="preview-battery-pill" id="preview-battery-pill" aria-hidden="true">85%</span>
+            </div>
+            <div class="preview-foot-pill" id="preview-foot-pill" data-i18n="optPreviewFootSample">開 09:00｜休息倒數 45:00</div>
+          </div>
+
+          <div class="appearance-controls">
+            <div class="size-control-header">
+              <label for="opt-owl-size-slider" class="field-label" data-i18n="optSizeSliderLabel">尺寸滑桿（72px – 260px）</label>
+              <div class="size-number-wrap">
+                <input
+                  type="number"
+                  id="opt-owl-size-num"
+                  class="number-input"
+                  min="72"
+                  max="260"
+                  step="2"
+                  value="130"
+                  data-i18n-aria="optSizeSliderLabel"
+                  aria-label="貓頭鷹像素大小數值"
+                >
+                <span class="unit-label">px</span>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              id="opt-owl-size-slider"
+              class="range-input"
+              min="72"
+              max="260"
+              step="2"
+              value="130"
+            >
+
+            <div class="preset-group" role="group" data-i18n-aria="sizeHeading" aria-label="快速尺寸預設">
+              <button type="button" class="preset-btn" data-size="96" data-i18n="presetSmall">小 96px</button>
+              <button type="button" class="preset-btn" data-size="130" data-i18n="presetStandard">標準 130px</button>
+              <button type="button" class="preset-btn" data-size="176" data-i18n="presetLarge">大 176px</button>
+              <button type="button" class="preset-btn" data-size="220" data-i18n="presetXLarge">超大 220px</button>
+            </div>
+
+            <div class="appearance-actions">
+              <button type="button" id="btn-reset-size-pos" class="btn-secondary" data-i18n="optResetSizePos">
+                重設大小與位置
+              </button>
+            </div>
+
+            <div class="tip-callout">
+              <svg class="tip-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <p data-i18n="optSizeTip">小技巧：將滑鼠移到網頁上的浮動貓頭鷹時，也可以直接拖曳右下角縮放手把即時調整大小。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 16px;">
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-edge-autohide" class="field-label" data-i18n="optEdgeHideLabel">靠邊自動半透明收合</label>
+              <p class="field-help" data-i18n="optEdgeHideHelp">當貓頭鷹停靠在瀏覽器左右邊緣時，閒置 2.5 秒後會自動半透明往邊緣縮入，不遮擋網頁捲軸或右下角按鈕；滑鼠移近即平滑展開。</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-edge-autohide" role="switch">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Multi-Platform & Site Display Rules -->
+      <section class="settings-card" id="section-platforms" aria-labelledby="heading-platforms">
+        <div class="card-header">
+          <div class="card-header-lead">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="heading-platforms" data-i18n="optPlatTitle">多平台與網站顯示規則</h2>
+              <p class="card-desc" data-i18n="optPlatDesc">決定一般網頁上要優先顯示哪個 AI 平台的額度，並管理全站顯示權限與隱藏清單。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="platform-order-block">
+            <div class="platform-order-head">
+              <div class="field-info">
+                <h3 class="sub-heading" data-i18n="optOrderTitle">AI 平台顯示順序</h3>
+                <p class="field-help" data-i18n="optOrderHelp">自訂工具列面板卡片與貓頭鷹詳情氣泡中的平台排列順序（預設：GPT Codex → Gemini → Claude）。</p>
+              </div>
+              <button type="button" id="btn-reset-platform-order" class="btn-secondary" data-i18n="optOrderReset">還原預設順序</button>
+            </div>
+            <ol class="platform-order-list" id="platform-order-list"></ol>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-general-mode" class="field-label" data-i18n="optGenModeLabel">一般 Chrome 網頁顯示模式</label>
+              <p class="field-help" data-i18n="optGenModeHelp">在非 AI 官網的一般網頁上，貓頭鷹徽章與電量要對應哪個平台。</p>
+            </div>
+            <select id="opt-general-mode" class="select-input">
+              <option value="auto" data-i18n="optGenModeAuto">自動：最近使用的 AI 平台</option>
+              <option value="highest" data-i18n="optGenModeHighest">最高用量優先</option>
+              <option value="pinned" data-i18n="optGenModePinned">固定釘選單一平台</option>
+            </select>
+          </div>
+
+          <div class="field-row field-row--indent" id="pinned-platform-row" hidden>
+            <div class="field-info">
+              <label for="opt-pinned-platform" class="field-label" data-i18n="optPinnedLabel">固定釘選的平台</label>
+              <p class="field-help" data-i18n="optPinnedHelp">無論最近使用哪個服務，一般網頁皆固定顯示此平台。</p>
+            </div>
+            <select id="opt-pinned-platform" class="select-input">
+              <option value="codex">GPT Codex (CX)</option>
+              <option value="gemini">Gemini (GM)</option>
+              <option value="claude">Claude (CL)</option>
+            </select>
+          </div>
+
+          <!-- [桌面版] 原「在所有 Chrome 網頁顯示貓頭鷹」改成「其他程式在前面時也顯示」（settings.alwaysShow） -->
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-always-show" class="field-label" data-i18n="desktopAlwaysShow">其他程式在前面時也顯示</label>
+              <p class="field-help" id="opt-all-sites-help" data-i18n="desktopAlwaysShowDesc">預設只在 Claude 或 ChatGPT、Gemini 等 AI 程式在前面時出現；開啟後切到其他程式也會顯示</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-always-show" role="switch">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <!-- [桌面版] 隱藏網站清單只對瀏覽器有意義：原區塊保留但不顯示，原位放一行說明 -->
+          <p class="field-help desktop-na-note">
+            <span data-i18n="optHiddenTitle">已隱藏貓頭鷹的網站</span> · <span data-i18n="desktopNotApplicable">桌面版不適用</span>
+          </p>
+          <div class="hidden-hosts-block" style="display: none;" aria-hidden="true">
+            <div class="field-info">
+              <h3 class="sub-heading" data-i18n="optHiddenTitle">已隱藏貓頭鷹的網站</h3>
+              <p class="field-help" data-i18n="optHiddenHelp">點擊貓頭鷹選單中的「隱藏此網站貓頭鷹」後會記錄於此，可隨時一鍵恢復顯示。</p>
+            </div>
+            <ul class="hidden-hosts-list" id="hidden-hosts-list"></ul>
+            <p class="empty-note" id="hidden-hosts-empty" data-i18n="optHiddenEmpty">目前沒有隱藏任何網站。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Break Reminder & Audio -->
+      <section class="settings-card" id="section-break-audio" aria-labelledby="heading-break">
+        <div class="card-header">
+          <div class="card-header-lead">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="heading-break" data-i18n="optBreakTitle">休息提醒與音效</h2>
+              <p class="card-desc" data-i18n="optBreakDesc">定時提醒起身伸展與喝水，並可調整咕咕提醒音效音量。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-break-interval" class="field-label" data-i18n="optBreakIntervalLabel">定時休息提醒間隔</label>
+              <p class="field-help" data-i18n="optBreakIntervalHelp">持續活躍使用瀏覽器達設定時間後，貓頭鷹會飛出來提醒您休息片刻。</p>
+            </div>
+            <div class="inline-control-group">
+              <select id="opt-break-interval" class="select-input">
+                <option value="0" data-i18n="optBreakOff">關閉</option>
+                <option value="30">每 30 分鐘</option>
+                <option value="45">每 45 分鐘</option>
+                <option value="60">每 60 分鐘</option>
+                <option value="90">每 90 分鐘</option>
+              </select>
+              <button type="button" id="btn-opt-reset-break" class="btn-secondary" data-i18n="optBreakResetBtn">休息重新計時</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-sound-enabled" class="field-label" data-i18n="optSoundLabel">啟用貓頭鷹咕咕音效</label>
+              <p class="field-help" data-i18n="optSoundHelp">睡覺提醒、休息提醒或計時結束時播放柔和的貓頭鷹叫聲。</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-sound-enabled" role="switch">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="field-row" id="sound-volume-row">
+            <div class="field-info">
+              <label for="opt-sound-volume" class="field-label" data-i18n="optVolumeLabel">提醒音量</label>
+              <p class="field-help" data-i18n="optVolumeHelp">調整貓頭鷹音效播放音量，並可立即試聽。</p>
+            </div>
+            <div class="volume-control-group">
+              <input type="range" id="opt-sound-volume" class="range-input range-input--sm" min="0" max="100" step="5" value="70">
+              <span class="volume-readout" id="opt-sound-volume-readout">70%</span>
+              <button type="button" id="btn-test-hoot" class="btn-secondary" data-i18n="optTestHootBtn">試聽咕咕聲</button>
+            </div>
+          </div>
+
+          <!-- [桌面版] 新增「說完話自動送出」（settings.voiceAutosend） -->
+          <div class="field-row">
+            <div class="field-info">
+              <label for="opt-voice-autosend" class="field-label" data-i18n="desktopVoiceAutosend">說完話自動送出</label>
+              <p class="field-help" data-i18n="desktopVoiceAutosendDesc">語音輸入時，說完停頓一下就自動送出</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-voice-autosend" role="switch">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Privacy, Data & Open-Source Attribution -->
+      <section class="settings-card" id="section-privacy" aria-labelledby="heading-privacy">
+        <div class="card-header">
+          <div class="card-header-lead">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="heading-privacy" data-i18n="optPrivacyTitle">隱私、資料管理與開源授權</h2>
+              <p class="card-desc" data-i18n="optPrivacyDesc">透明公開的資料處理原則與第三方素材授權說明。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panels">
+          <div class="info-box">
+            <h3 class="sub-heading" data-i18n="optPromiseTitle">本機隱私承諾</h3>
+            <p class="info-text" data-i18n="optPromiseText">
+              NightOwl 的所有設定、多平台用量紀錄、休息統計與自訂計時器 100% 儲存在您本機的 Chrome 瀏覽器中。
+              本擴充功能絕不讀取您的 AI 對話內容、提示詞或私人訊息，也絕不向任何開發者伺服器或第三方服務傳送資料。
+            </p>
+          </div>
+
+          <div class="danger-zone">
+            <div>
+              <h3 class="sub-heading" data-i18n="optClearTitle">清除本機資料</h3>
+              <p class="field-help" data-i18n="optClearHelp">刪除所有本機儲存的設定、用量快取、計時器與統計紀錄，並還原為出廠預設值。</p>
+            </div>
+            <button type="button" id="btn-open-reset-dialog" class="btn-danger" data-i18n="optClearBtn">
+              清除所有本機資料並還原預設
+            </button>
+          </div>
+
+          <div class="info-box">
+            <h3 class="sub-heading" data-i18n="optCreditsTitle">開源音效授權聲明</h3>
+            <p class="info-text" data-i18n="optCreditsText">
+              提醒音效 hoot.wav（來源 A_clear_bright.wav，剪輯自 Strix varia - Barred Owl XC457078.mp3 橫斑林鴞鳴叫聲）由
+              Rob Porter 錄製（2019-02-15）並釋出於 Wikimedia Commons / xeno-canto，採用
+              CC BY-SA 4.0（創用 CC 姓名標示—相同方式分享 4.0 國際授權條款）授權使用。
+            </p>
+          </div>
+
+          <div class="info-box info-box--muted">
+            <h3 class="sub-heading" data-i18n="optDisclaimerTitle">獨立擴充功能免責聲明</h3>
+            <p class="info-text" data-i18n="optDisclaimerText">
+              NightOwl（夜梟小夥伴）為獨立開發的瀏覽器輔助工具，與 Anthropic（Claude）、OpenAI（ChatGPT / Codex）或 Google（Gemini / Antigravity）無任何官方從屬、授權、贊助或合作關係。所有提及之品牌名稱與商標皆歸其各自所有權人所有。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Modal Confirmation Dialog for Reset -->
+  <dialog id="reset-confirm-dialog" class="confirm-dialog" closedby="any" aria-labelledby="reset-dialog-title">
+    <h1 id="reset-dialog-title" class="dialog-title" data-i18n="optDialogTitle">確定要清除所有本機資料嗎？</h1>
+    <p class="dialog-body" data-i18n="optDialogBody">
+      此操作會清除您的自訂睡覺排程、貓頭鷹大小與位置、隱藏網站清單、用量快取與今日統計，並還原為預設值。此操作無法復原。
+    </p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn-secondary" data-i18n="optDialogCancel" autofocus>取消</button>
+      <button type="submit" value="confirm" class="btn-danger" data-i18n="optDialogConfirm">確定清除並還原</button>
+    </form>
+  </dialog>
+
+  <!-- Floating feedback toast -->
+  <div class="options-toast" id="options-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- [桌面版] desktop-shim 必須最先載入；desktop-i18n／desktop-schema 補桌面版字串與欄位 -->
+  <script src="../desktop-shim.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../desktop-i18n.js"></script>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/schedule-utils.js"></script>
+  <script src="../shared/storage-schema.js"></script>
+  <script src="../desktop-schema.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
