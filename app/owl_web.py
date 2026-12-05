@@ -186,7 +186,7 @@ class _Server(ThreadingHTTPServer):
 
 
 class _Handler(BaseHTTPRequestHandler):
-    server_version = "ClaudeOwl"
+    server_version = "OwlBuddy"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 

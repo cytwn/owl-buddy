@@ -640,7 +640,7 @@ class Voice:
             core.DATA_DIR.mkdir(parents=True, exist_ok=True)
             err = open(self.ERROR_LOG, "w", encoding="utf-8")
         env = dict(os.environ, CLAUDE_OWL_DIR=str(core.DATA_DIR))   # 語音工具把狀態寫到貓頭鷹讀的同一個資料夾
-        if getattr(sys, "frozen", False):       # 安裝版：同一個 ClaudeOwl.exe 兼當語音工具（見 owl_frozen.py）
+        if getattr(sys, "frozen", False):       # 安裝版：同一個 OwlBuddy.exe 兼當語音工具（見 owl_frozen.py）
             cmd = [sys.executable, "--voice", *args]
         else:
             cmd = [str(self.pythonw), str(self.script), *args]

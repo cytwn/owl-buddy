@@ -1,4 +1,4 @@
-"""做出 貓頭鷹小夥伴的安裝程式 ClaudeOwl-Setup-<版本>.exe。
+"""做出 貓頭鷹小夥伴的安裝程式 OwlBuddy-Setup-<版本>.exe。
 
 用法（在專案資料夾執行）：
   python packaging/build_setup.py 1.0.0 <輸出資料夾>              不包網頁引擎（設定介面用 Edge 開；建議）
@@ -9,8 +9,8 @@ opencc-python-reimplemented；--webengine 另需 PySide6-Addons）。
 
 步驟：
   1. tools/export_release.py 匯出乾淨版到 <輸出資料夾>/src（和公開在 GitHub 的內容一致、不含本機路徑）
-  2. PyInstaller 把 src/app/owl.pyw 打包成 <輸出資料夾>/dist/ClaudeOwl（ClaudeOwl.exe ＋ app\）
-  3. Inno Setup 編譯 src/packaging/ClaudeOwl.iss → <輸出資料夾>/ClaudeOwl-Setup-<版本>.exe
+  2. PyInstaller 把 src/app/owl.pyw 打包成 <輸出資料夾>/dist/OwlBuddy（OwlBuddy.exe ＋ app\）
+  3. Inno Setup 編譯 src/packaging/OwlBuddy.iss → <輸出資料夾>/OwlBuddy-Setup-<版本>.exe
   4. 印出大小與 SHA-256，另存 build_info.json
 輸出資料夾必須不存在或是空的（不覆蓋舊的成品）。
 """
@@ -36,9 +36,9 @@ VERSION_TEMPLATE = """VSVersionInfo(
       StringStruct('CompanyName', 'CY Lab'),
       StringStruct('FileDescription', 'Owl Buddy'),
       StringStruct('FileVersion', '{v}'),
-      StringStruct('InternalName', 'ClaudeOwl'),
+      StringStruct('InternalName', 'OwlBuddy'),
       StringStruct('LegalCopyright', 'Copyright (C) 2026 CY Lab. MIT License.'),
-      StringStruct('OriginalFilename', 'ClaudeOwl.exe'),
+      StringStruct('OriginalFilename', 'OwlBuddy.exe'),
       StringStruct('ProductName', 'Owl Buddy'),
       StringStruct('ProductVersion', '{v}')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
@@ -96,9 +96,9 @@ def main(argv: list[str]) -> int:
     env = dict(os.environ, OWL_VERSION_FILE=str(vfile), OWL_WEBENGINE="1" if webengine else "0")
     run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--log-level", "WARN",
          "--distpath", str(dist), "--workpath", str(work / "pyi"), str(src / "packaging" / "claude_owl.spec")], env=env)
-    app_dir = dist / "ClaudeOwl"
-    if not (app_dir / "ClaudeOwl.exe").exists():
-        print("PyInstaller 沒有產出 ClaudeOwl.exe")
+    app_dir = dist / "OwlBuddy"
+    if not (app_dir / "OwlBuddy.exe").exists():
+        print("PyInstaller 沒有產出 OwlBuddy.exe")
         return 1
     has_web = (app_dir / "app" / "PySide6" / "QtWebEngineCore.pyd").exists()
     if has_web != webengine:
@@ -106,8 +106,8 @@ def main(argv: list[str]) -> int:
         return 1
 
     run([str(find_iscc()), "/Qp", f"/DAppVer={ver}", f"/DSrcDir={src}", f"/DDistDir={app_dir}", f"/DOutDir={out}",
-         str(src / "packaging" / "ClaudeOwl.iss")])
-    setup = out / f"ClaudeOwl-Setup-{ver}.exe"
+         str(src / "packaging" / "OwlBuddy.iss")])
+    setup = out / f"OwlBuddy-Setup-{ver}.exe"
     digest = hashlib.sha256(setup.read_bytes()).hexdigest()
     info = {
         "version": ver, "webengine": webengine, "setup": setup.name, "sha256": digest,
@@ -117,7 +117,7 @@ def main(argv: list[str]) -> int:
         "seconds": round(time.time() - t0),
     }
     (out / "build_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / f"ClaudeOwl-Setup-{ver}.exe.sha256").write_text(f"{digest}  {setup.name}\n", encoding="utf-8")
+    (out / f"OwlBuddy-Setup-{ver}.exe.sha256").write_text(f"{digest}  {setup.name}\n", encoding="utf-8")
     mb = lambda n: f"{n / 1024 / 1024:.1f} MB"   # noqa: E731
     print(f"\n完成：{setup}")
     print(f"  Setup.exe {mb(info['setup_bytes'])}；裝好後約 {mb(info['pyinstaller_bytes'] + info['data_bytes'])}"

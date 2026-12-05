@@ -1,11 +1,11 @@
-"""安裝版（Setup.exe 裝的 ClaudeOwl.exe）的其他角色。原始碼版用不到這支（各自有 .pyw／.py）。
+"""安裝版（Setup.exe 裝的 OwlBuddy.exe）的其他角色。原始碼版用不到這支（各自有 .pyw／.py）。
 
-一個 ClaudeOwl.exe 依參數做不同的事：
-  ClaudeOwl.exe                               貓頭鷹本體（已經有一隻在跑就直接結束）
-  ClaudeOwl.exe --launch                      啟動器：mod 在每次 Claude 對話開始時呼叫；沒在跑才在背景叫起來
-  ClaudeOwl.exe --voice [--stop]              語音工具：用打包好的 Python 執行 voice\\voice_autosend.py 原始檔
-  ClaudeOwl.exe --post-install [--settings]   安裝精靈裝完檔案後呼叫：填入 mod 的路徑；有勾選才改 settings.json
-  ClaudeOwl.exe --uninstall [--delete-data]   解除安裝時呼叫：關掉貓頭鷹、還原 settings.json；有勾選才刪個人資料
+一個 OwlBuddy.exe 依參數做不同的事：
+  OwlBuddy.exe                               貓頭鷹本體（已經有一隻在跑就直接結束）
+  OwlBuddy.exe --launch                      啟動器：mod 在每次 Claude 對話開始時呼叫；沒在跑才在背景叫起來
+  OwlBuddy.exe --voice [--stop]              語音工具：用打包好的 Python 執行 voice\\voice_autosend.py 原始檔
+  OwlBuddy.exe --post-install [--settings]   安裝精靈裝完檔案後呼叫：填入 mod 的路徑；有勾選才改 settings.json
+  OwlBuddy.exe --uninstall [--delete-data]   解除安裝時呼叫：關掉貓頭鷹、還原 settings.json；有勾選才刪個人資料
 後兩個的結果寫在安裝資料夾的 setup_log.txt（安裝版沒有主控台）；結束碼 0＝成功。
 
 settings.json 的位置：有 CLAUDE_CONFIG_DIR 就用它（Claude Code 自己也認這個），否則 %USERPROFILE%\\.claude。
@@ -34,7 +34,7 @@ BREAKAWAY = 0x01000000                    # CREATE_BREAKAWAY_FROM_JOB
 
 
 def install_root() -> Path:
-    """安裝資料夾：ClaudeOwl.exe 所在處（底下有 app\\、assets\\、voice\\、web\\、mod\\）。原始碼版＝專案資料夾。"""
+    """安裝資料夾：OwlBuddy.exe 所在處（底下有 app\\、assets\\、voice\\、web\\、mod\\）。原始碼版＝專案資料夾。"""
     if getattr(sys, "frozen", False):
         return Path(sys.executable).resolve().parent
     return Path(__file__).resolve().parent.parent
@@ -104,7 +104,7 @@ def ts_str(s) -> str:
 
 
 def patch_register(register: Path, exe: Path) -> str:
-    """mod 叫貓頭鷹用的兩個常數：PYTHONW＝ClaudeOwl.exe、LAUNCHER＝--launch（register.ts 執行 [PYTHONW, LAUNCHER]）。"""
+    """mod 叫貓頭鷹用的兩個常數：PYTHONW＝OwlBuddy.exe、LAUNCHER＝--launch（register.ts 執行 [PYTHONW, LAUNCHER]）。"""
     text = register.read_text(encoding="utf-8")
     new = text
     for name, val in (("PYTHONW", exe), ("LAUNCHER", "--launch")):
@@ -254,7 +254,7 @@ def post_install(args: list[str]) -> int:
 
 
 def _stop_others() -> str:
-    """關掉其他正在跑的 ClaudeOwl.exe（貓頭鷹、語音工具），不然檔案刪不掉。
+    """關掉其他正在跑的 OwlBuddy.exe（貓頭鷹、語音工具），不然檔案刪不掉。
     /T 連它們開的子程序一起關：貓頭鷹開的 Edge 設定視窗（獨立的 --user-data-dir，是貓頭鷹的子程序），
     不會碰到使用者自己開的 Edge。"""
     if not getattr(sys, "frozen", False):

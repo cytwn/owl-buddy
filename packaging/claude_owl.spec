@@ -1,8 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller 設定：把貓頭鷹打包成 ClaudeOwl.exe（onedir）。由 packaging/build_setup.py 呼叫，不直接用。
+# PyInstaller 設定：把貓頭鷹打包成 OwlBuddy.exe（onedir）。由 packaging/build_setup.py 呼叫，不直接用。
 #
 # 打包後的樣子（安裝精靈再把 assets、voice、web、mod 放到 exe 旁邊）：
-#   ClaudeOwl.exe
+#   OwlBuddy.exe
 #   app\        Python、PySide6、numpy… 和 claude_owl.ico、i18n\（程式用 Path(__file__).parent 找得到它們）
 #   assets\  voice\  web\  mod\
 # 用 contents_directory='app' 是為了讓 owl_ui 的 ROOT＝app 的上一層，和原始碼版的資料夾結構一樣，程式不用改路徑。
@@ -55,11 +55,11 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="ClaudeOwl",
+    name="OwlBuddy",
     icon=str(SRC / "app" / "claude_owl.ico"),
     version=os.environ.get("OWL_VERSION_FILE"),
     console=False,
     upx=False,
     contents_directory="app",
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="ClaudeOwl", upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, name="OwlBuddy", upx=False)

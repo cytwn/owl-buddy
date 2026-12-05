@@ -9,7 +9,7 @@ Its look, menu and settings pages match the NightOwl Chrome extension exactly, b
 
 ## Download and install (no Python needed)
 
-1. Download `ClaudeOwl-Setup-1.0.0.exe` (about 81 MB) from the [Releases page](https://github.com/cytwn/claude-owl/releases/latest). If your browser says the file is not commonly downloaded, choose "Keep".
+1. Download `OwlBuddy-Setup-1.0.0.exe` (about 81 MB) from the [Releases page](https://github.com/cytwn/owl-buddy/releases/latest). If your browser says the file is not commonly downloaded, choose "Keep".
 2. Double-click it. The installer is not code-signed, so Windows may show a blue "Windows protected your PC" (SmartScreen) box: click "**More info**" → "**Run anyway**".
 3. Follow the wizard. No administrator rights are needed; it installs for your account only. You can choose a desktop shortcut, starting with Windows, and launching right after setup.
 4. The "Let the owl read your Claude usage" page shows exactly which line it adds to `~/.claude/settings.json`; the file is backed up first, and the line is removed when you uninstall. You can leave it unticked — the owl still works, it just won't show usage.
@@ -17,10 +17,10 @@ Its look, menu and settings pages match the NightOwl Chrome extension exactly, b
 
 Requires Windows 10/11, 64-bit (tested on Windows 11 only). The settings page opens in Microsoft Edge, which comes with Windows.
 
-**Check the download** (optional): open PowerShell in your Downloads folder and run `Get-FileHash .\ClaudeOwl-Setup-1.0.0.exe`. The result must match this (PowerShell prints it in upper case, which is fine; the Release page also has a `.sha256` file):
+**Check the download** (optional): open PowerShell in your Downloads folder and run `Get-FileHash .\OwlBuddy-Setup-1.0.0.exe`. The result must match this (PowerShell prints it in upper case, which is fine; the Release page also has a `.sha256` file):
 
 ```
-f897a340712765cd1442472becb4082805ff385dd537062a5d3463a71b744043
+28235bbdf5effbc3bf5b1d8dd2649b98ad7ab96b354f4d7af3d059eabe70bb0f
 ```
 
 **Uninstall**: Windows Settings → Apps → Installed apps → "Owl Buddy" ("貓頭鷹小夥伴" if you installed it in Chinese). It removes the program, shortcuts and the start-with-Windows entry, and takes the added line back out of settings.json. It asks before deleting the owl's personal data (position, history, settings); the default is to keep it.
@@ -153,7 +153,7 @@ You need PyInstaller and [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7 or 
 python packaging/build_setup.py 1.0.0 <output folder>
 ```
 
-This produces `ClaudeOwl-Setup-1.0.0.exe` and a matching `.sha256`. The PySide6-Addons web engine is left out by default (add `--webengine` to bundle it; the installer grows from about 81 MB to about 198 MB); the settings page opens in Edge instead, with the same features.
+This produces `OwlBuddy-Setup-1.0.0.exe` and a matching `.sha256`. The PySide6-Addons web engine is left out by default (add `--webengine` to bundle it; the installer grows from about 81 MB to about 198 MB); the settings page opens in Edge instead, with the same features.
 
 ## License and credits
 

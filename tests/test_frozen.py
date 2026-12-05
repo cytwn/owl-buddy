@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "app"))
 import owl_frozen as fz  # noqa: E402
 
 PASS = []
-VALUE = r"D:\Apps\Someone\ClaudeOwl\mod\owl-usage-feed"
+VALUE = r"D:\Apps\Someone\OwlBuddy\mod\owl-usage-feed"
 
 
 def check(name, cond):
@@ -106,10 +106,10 @@ check("settings 位置：CLAUDE_CONFIG_DIR", fz.settings_path({"CLAUDE_CONFIG_DI
 with tempfile.TemporaryDirectory() as d:
     reg = Path(d) / "register.ts"
     reg.write_text("// x\nconst PYTHONW = ''\nconst LAUNCHER = ''\nconst HEARTBEAT_MS = 60_000\n", encoding="utf-8")
-    exe = Path(r"D:\O'Neil Apps\ClaudeOwl\ClaudeOwl.exe")
+    exe = Path(r"D:\O'Neil Apps\OwlBuddy\OwlBuddy.exe")
     fz.patch_register(reg, exe)
     t = reg.read_text(encoding="utf-8")
-    check("mod：PYTHONW 是 exe", "const PYTHONW = 'D:\\\\O\\'Neil Apps\\\\ClaudeOwl\\\\ClaudeOwl.exe'" in t)
+    check("mod：PYTHONW 是 exe", "const PYTHONW = 'D:\\\\O\\'Neil Apps\\\\OwlBuddy\\\\OwlBuddy.exe'" in t)
     check("mod：LAUNCHER 是 --launch", "const LAUNCHER = '--launch'" in t)
     fz.patch_register(reg, exe)
     check("mod：再填一次不變", reg.read_text(encoding="utf-8") == t)

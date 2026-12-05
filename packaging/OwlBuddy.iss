@@ -1,11 +1,11 @@
 ﻿; 貓頭鷹小夥伴安裝精靈（Inno Setup 6.7）。由 packaging/build_setup.py 編譯，會帶入下面四個 /D 定義：
 ;   AppVer   版本號，例如 1.0.0
 ;   SrcDir   乾淨版原始碼（tools/export_release.py 匯出的資料夾）
-;   DistDir  PyInstaller 打包好的 ClaudeOwl 資料夾（ClaudeOwl.exe ＋ app\）
+;   DistDir  PyInstaller 打包好的 OwlBuddy 資料夾（OwlBuddy.exe ＋ app\）
 ;   OutDir   Setup.exe 放哪裡
-; 設計重點：不需要系統管理員權限（每個使用者各自安裝到 %LOCALAPPDATA%\Programs\ClaudeOwl）；
+; 設計重點：不需要系統管理員權限（每個使用者各自安裝到 %LOCALAPPDATA%\Programs\OwlBuddy）；
 ; 改 settings.json 是獨立一頁的勾選項，寫明會改什麼、改之前先備份；解除安裝時把加的那一項拿掉。
-; 實際的改檔由 ClaudeOwl.exe --post-install／--uninstall 做（見 app/owl_frozen.py），結果寫在安裝資料夾的 setup_log.txt。
+; 實際的改檔由 OwlBuddy.exe --post-install／--uninstall 做（見 app/owl_frozen.py），結果寫在安裝資料夾的 setup_log.txt。
 
 #ifndef AppVer
   #define AppVer "0.0.0"
@@ -14,7 +14,7 @@
   #define SrcDir ".."
 #endif
 #ifndef DistDir
-  #define DistDir "..\dist\ClaudeOwl"
+  #define DistDir "..\dist\OwlBuddy"
 #endif
 #ifndef OutDir
   #define OutDir "..\dist"
@@ -26,19 +26,19 @@ AppName={cm:AppDisplayName}
 AppVersion={#AppVer}
 AppVerName={cm:AppDisplayName} {#AppVer}
 AppPublisher=CY Lab
-AppPublisherURL=https://github.com/cytwn/claude-owl
-AppSupportURL=https://github.com/cytwn/claude-owl/issues
-AppUpdatesURL=https://github.com/cytwn/claude-owl/releases
+AppPublisherURL=https://github.com/cytwn/owl-buddy
+AppSupportURL=https://github.com/cytwn/owl-buddy/issues
+AppUpdatesURL=https://github.com/cytwn/owl-buddy/releases
 AppCopyright=Copyright (C) 2026 CY Lab. MIT License.
-DefaultDirName={autopf}\ClaudeOwl
+DefaultDirName={autopf}\OwlBuddy
 DisableProgramGroupPage=yes
 ; 開場顯示歡迎頁（左側月夜貓頭鷹大圖），和完成頁成對
 DisableWelcomePage=no
 PrivilegesRequired=lowest
 OutputDir={#OutDir}
-OutputBaseFilename=ClaudeOwl-Setup-{#AppVer}
+OutputBaseFilename=OwlBuddy-Setup-{#AppVer}
 SetupIconFile={#SrcDir}\app\claude_owl.ico
-UninstallDisplayIcon={app}\ClaudeOwl.exe
+UninstallDisplayIcon={app}\OwlBuddy.exe
 UninstallDisplayName={cm:AppDisplayName}
 VersionInfoVersion={#AppVer}.0
 VersionInfoCompany=CY Lab
@@ -141,11 +141,11 @@ Source: "{#SrcDir}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SrcDir}\README.en.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{cm:AppDisplayName}"; Filename: "{app}\ClaudeOwl.exe"; WorkingDir: "{app}"; Comment: "{cm:ShortcutComment}"
-Name: "{autodesktop}\{cm:AppDisplayName}"; Filename: "{app}\ClaudeOwl.exe"; WorkingDir: "{app}"; Comment: "{cm:ShortcutComment}"; Tasks: desktopicon
+Name: "{autoprograms}\{cm:AppDisplayName}"; Filename: "{app}\OwlBuddy.exe"; WorkingDir: "{app}"; Comment: "{cm:ShortcutComment}"
+Name: "{autodesktop}\{cm:AppDisplayName}"; Filename: "{app}\OwlBuddy.exe"; WorkingDir: "{app}"; Comment: "{cm:ShortcutComment}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\ClaudeOwl.exe"; Description: "{cm:LaunchNow}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\OwlBuddy.exe"; Description: "{cm:LaunchNow}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: files; Name: "{app}\setup_log.txt"
@@ -209,7 +209,7 @@ var
   RC: Integer;
 begin
   { 升級時先關掉正在跑的安裝版（貓頭鷹、語音工具），檔案才換得掉 }
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM ClaudeOwl.exe', '', SW_HIDE, ewWaitUntilTerminated, RC);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM OwlBuddy.exe', '', SW_HIDE, ewWaitUntilTerminated, RC);
   if RC = 0 then
     Sleep(800);
   Result := '';
@@ -223,7 +223,7 @@ begin
   Lnk := ExpandConstant('{userstartup}\{cm:AppDisplayName}.lnk');
   Ok := True;
   try
-    CreateShellLink(Lnk, CustomMessage('ShortcutComment'), ExpandConstant('{app}\ClaudeOwl.exe'), '',
+    CreateShellLink(Lnk, CustomMessage('ShortcutComment'), ExpandConstant('{app}\OwlBuddy.exe'), '',
       ExpandConstant('{app}'), '', 0, SW_SHOWNORMAL);
   except
     Ok := False;
@@ -249,10 +249,10 @@ begin
     Params := '--post-install';
     if SettingsPage.Values[0] then
       Params := Params + ' --settings';
-    if not Exec(ExpandConstant('{app}\ClaudeOwl.exe'), Params, ExpandConstant('{app}'), SW_HIDE,
+    if not Exec(ExpandConstant('{app}\OwlBuddy.exe'), Params, ExpandConstant('{app}'), SW_HIDE,
       ewWaitUntilTerminated, RC) then
       RC := -1;
-    Log(Format('ClaudeOwl.exe %s：結束碼 %d', [Params, RC]));
+    Log(Format('OwlBuddy.exe %s：結束碼 %d', [Params, RC]));
     if RC = 3 then
       SuppressibleMsgBox(FmtMessage(CustomMessage('SettingsNotChanged'), [LogFile]), mbInformation, MB_OK, IDOK)
     else if RC <> 0 then
@@ -275,10 +275,10 @@ begin
     if (not UninstallSilent) and
       (MsgBox(CustomMessage('AskDeleteData'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES) then
       Params := Params + ' --delete-data';
-    if not Exec(ExpandConstant('{app}\ClaudeOwl.exe'), Params, ExpandConstant('{app}'), SW_HIDE,
+    if not Exec(ExpandConstant('{app}\OwlBuddy.exe'), Params, ExpandConstant('{app}'), SW_HIDE,
       ewWaitUntilTerminated, RC) then
       RC := -1;
-    Log(Format('ClaudeOwl.exe %s：結束碼 %d', [Params, RC]));
+    Log(Format('OwlBuddy.exe %s：結束碼 %d', [Params, RC]));
     if (RC <> 0) and (not UninstallSilent) then
       MsgBox(FmtMessage(CustomMessage('UninstallSettingsFailed'), [SettingsFile]), mbError, MB_OK);
   end;

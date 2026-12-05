@@ -42,7 +42,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    # 安裝版（Setup.exe 裝的 ClaudeOwl.exe）用同一個程式兼當啟動器、語音工具、安裝步驟：看參數分派（見 owl_frozen.py）
+    # 安裝版（Setup.exe 裝的 OwlBuddy.exe）用同一個程式兼當啟動器、語音工具、安裝步驟：看參數分派（見 owl_frozen.py）
     if len(sys.argv) > 1:
         import owl_frozen
         code = owl_frozen.dispatch(sys.argv[1:])
