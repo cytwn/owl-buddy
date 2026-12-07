@@ -105,6 +105,20 @@ def find_claude() -> ClaudeWindow | None:
     return max(found, key=lambda w: (not w.minimized, (w.rect[2] - w.rect[0]) * (w.rect[3] - w.rect[1])))
 
 
+user32.ShowWindow.argtypes = [wt.HWND, ctypes.c_int]
+SW_SHOWNOACTIVATE = 4   # 從最小化還原成原本大小與位置，但不搶前景
+
+
+def is_minimized(hwnd: int) -> bool:
+    return bool(hwnd) and bool(user32.IsIconic(hwnd))
+
+
+def restore_no_activate(hwnd: int) -> None:
+    """被最小化的視窗還原（Windows 把最小化視窗縮成 160×28 的一條，100% 縮放時）。"""
+    if hwnd:
+        user32.ShowWindow(hwnd, SW_SHOWNOACTIVATE)
+
+
 def foreground_pid() -> int:
     hwnd = user32.GetForegroundWindow()
     if not hwnd:

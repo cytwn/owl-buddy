@@ -46,6 +46,7 @@ WEB_ROOT = (APP_DIR.parent / "web").resolve()
 
 BRIDGE_TIMEOUT_SEC = 5.0
 MAX_BODY_BYTES = 64 * 1024
+DRAIN_LIMIT_BYTES = 1024 * 1024  # 回錯誤前最多讀掉這麼多，再多就直接關
 
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -239,9 +240,29 @@ class _Handler(BaseHTTPRequestHandler):
 
     do_DELETE = do_PATCH = do_OPTIONS = do_PUT
 
+    def _drain_body(self):
+        """回錯誤前讀掉沒讀的請求內容（最多 DRAIN_LIMIT_BYTES）。"""
+        if getattr(self, "_body_read", False):
+            return
+        self._body_read = True
+        try:
+            n = int(self.headers.get("Content-Length") or "0")
+        except ValueError:
+            return
+        n = min(n, DRAIN_LIMIT_BYTES)
+        try:
+            while n > 0:
+                chunk = self.rfile.read(min(n, 65536))
+                if not chunk:
+                    break
+                n -= len(chunk)
+        except OSError:
+            pass
+
     def _dispatch(self, method: str):
         try:
             if not self._host_ok():
+                self._drain_body()
                 self._send_json(403, {"ok": False, "error": "bad_host"})
                 return
             path = urlsplit(self.path).path
@@ -250,8 +271,10 @@ class _Handler(BaseHTTPRequestHandler):
             elif method in ("GET", "HEAD"):
                 self._handle_static(path)
             else:
+                self._drain_body()
                 self._send_json(405, {"ok": False, "error": "method_not_allowed"})
         except _JsonError as err:
+            self._drain_body()
             self._send_json(err.status, {"ok": False, "error": err.message})
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
@@ -286,6 +309,7 @@ class _Handler(BaseHTTPRequestHandler):
         if length < 0 or length > MAX_BODY_BYTES:
             raise _JsonError(413, "body_too_large")
         raw = self.rfile.read(length) if length else b""
+        self._body_read = True
         try:
             data = json.loads(raw.decode("utf-8") or "{}")
         except (UnicodeDecodeError, json.JSONDecodeError):

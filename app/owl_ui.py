@@ -1068,6 +1068,29 @@ class OwlApp(QObject):
         elif not want and self.owl.isVisible():
             self.owl.hide()
             self.bubble.hide()
+        if want and self.owl.isVisible():
+            self.restore_if_minimized()
+
+    def restore_if_minimized(self) -> bool:
+        """貓頭鷹被最小化時還原。2026-12-07 桌機：螢幕保護之後本體被縮成 160×28 的一條（Windows 最小化視窗的尺寸），
+        之後一直沒恢復，要重開才好。可能是 Win+D／Win+M 或全螢幕視窗切換時被 Windows 縮掉；不管原因，看到就還原。"""
+        o = self.owl
+        try:
+            hwnd = int(o.winId())
+            iconic = o.isMinimized() or w32.is_minimized(hwnd)
+        except Exception:      # noqa: BLE001
+            return False
+        if not iconic:
+            return False
+        log.warning("貓頭鷹被最小化（%dx%d），還原", o.width(), o.height())
+        # 順序要緊：先用 Win32 不搶前景地還原，再同步 Qt 的狀態。
+        # 反過來做（視窗還在最小化時就 setWindowState），Qt 會順便把它叫到前景（12-07 筆電實測）。
+        try:
+            w32.restore_no_activate(hwnd)
+        except Exception:      # noqa: BLE001
+            o.showNormal()
+        o.setWindowState(o.windowState() & ~Qt.WindowState.WindowMinimized)
+        return True
 
     def screensaver_open(self) -> bool:
         """螢幕保護開著時貓頭鷹先藏起來（它是置頂視窗，會疊在螢幕保護上面）。"""
